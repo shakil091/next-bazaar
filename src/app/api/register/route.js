@@ -1,54 +1,41 @@
-import { users } from "@/lib/data";
+import clientPromise from "@/lib/connect";
 import { NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 
 export async function POST(req) {
   try {
+    // Step 1: Connect to the database
+    const client = await clientPromise;
+    const db = client.db(process.env.DB_NAME);
+    const usersCollection = db.collection("users");
+
     const { name, email, password } = await req.json();
 
-    // Basic validation
-    if (!name || !email || !password) {
-      return NextResponse.json(
-        { message: "Please fill all fields." },
-        { status: 400 }
-      );
-    }
-
-    // Check if user already exists
-    const existingUser = users.find((user) => user.email === email);
+    // Step 2: Check if the user already exists
+    const existingUser = await usersCollection.findOne({ email });
     if (existingUser) {
       return NextResponse.json(
-        { message: "User with this email already exists." },
-        { status: 409 } // 409 Conflict
+        { message: "User already exists." },
+        { status: 409 }
       );
     }
 
-    // Hash the password
-    const hashedPassword = await bcrypt.hash(password, 10); // 10 is the salt rounds
+    const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Create a new user
-    const newUser = {
-      id: users.length + 1,
+    // Step 3: Insert the new user document
+    await usersCollection.insertOne({
       name,
       email,
       password: hashedPassword,
-    };
-
-    // Add user to the in-memory array
-    users.push(newUser);
-
-    // For debugging: log the users array to the server console
-    console.log("Current users:", users);
+      createdAt: new Date(),
+    });
 
     return NextResponse.json(
       { message: "User registered successfully!" },
-      { status: 201 } // 201 Created
+      { status: 201 }
     );
   } catch (error) {
-    console.error("Registration Error:", error); // Log the actual error
-    return NextResponse.json(
-      { message: "An error occurred during registration." },
-      { status: 500 }
-    );
+    console.error(error);
+    return NextResponse.json({ message: "Server error." }, { status: 500 });
   }
 }

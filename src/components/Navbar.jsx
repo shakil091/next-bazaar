@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
-// react-icons থেকে প্রয়োজনীয় আইকনগুলো ইম্পোর্ট করুন
+
 import { FiHeart, FiShoppingCart } from "react-icons/fi";
 
 export default function Navbar() {
-  const { data: session } = useSession();
+    const { data: session } = useSession();
+    
+    console.log(process.env.MONGODB_URI); 
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
-      <nav className="container mx-auto px-4 py-4 flex justify-between items-center">
+      <nav className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
         {/* Logo */}
         <div className="flex-shrink-0">
           <Link href="/" className="text-2xl font-bold text-orange-600">
