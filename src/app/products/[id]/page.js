@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaCartPlus, FaHeart } from "react-icons/fa";
 
-// ডেটা আনার জন্য সার্ভার ফাংশন
 async function getProductDetails(id) {
   try {
     const res = await fetch(`${process.env.NEXTAUTH_URL}/api/products/${id}`, {
@@ -18,7 +17,6 @@ async function getProductDetails(id) {
   }
 }
 
-// রেটিং দেখানোর জন্য স্টার কম্পোনেন্ট
 const StarRating = ({ rating = 0, count = 0 }) => {
   const fullStars = Math.floor(rating);
   const emptyStars = 5 - fullStars;

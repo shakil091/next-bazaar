@@ -50,7 +50,6 @@ export default function Navbar() {
         {/* Icons and Auth */}
         <div className="flex items-center gap-x-5">
           <button className="text-gray-700 hover:text-orange-600">
-            {/* react-icons এর কম্পোনেন্ট ব্যবহার করা হয়েছে */}
             <FiHeart size={24} />
           </button>
           <button className="text-gray-700 hover:text-orange-600">

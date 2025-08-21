@@ -5,7 +5,6 @@ import clientPromise from "@/lib/connect";
 export async function GET(request, { params }) {
   const { id } = params;
 
-  // চেক করা হচ্ছে যে ID-টি ভ্যালিড কি না
   if (!ObjectId.isValid(id)) {
     return NextResponse.json(
       { message: "Invalid product ID format." },
@@ -18,7 +17,6 @@ export async function GET(request, { params }) {
     const db = client.db(process.env.DB_NAME);
     const productsCollection = db.collection("products");
 
-    // findOne ব্যবহার করে ID দিয়ে প্রোডাক্ট খোঁজা হচ্ছে
     const product = await productsCollection.findOne({ _id: new ObjectId(id) });
 
     if (!product) {
