@@ -1,32 +1,40 @@
 import Link from "next/link";
-import { FaTachometerAlt, FaBoxOpen, FaUsers, FaSignOutAlt, FaHome } from "react-icons/fa";
+import { FaTachometerAlt, FaBoxOpen, FaUsers, FaSignOutAlt } from "react-icons/fa";
 
 export default function Sidebar() {
   return (
     <nav className="h-full flex flex-col bg-white p-6">
       <div className="mb-8">
-        <Link href="/" className="flex items-center gap-2 text-2xl font-bold text-orange-600">
-          <FaHome className="text-orange-500" />
+        <Link href="/" className="text-2xl font-bold text-orange-600">
           NextBazaar
         </Link>
       </div>
       <ul className="flex-1 space-y-4">
         <li>
-          <Link href="/dashboard" className="flex items-center gap-3 text-gray-700 hover:text-orange-600 font-medium transition">
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-3 text-gray-700 hover:text-orange-600 font-medium transition"
+          >
             <FaTachometerAlt />
-            Dashboard Home
+            Overview
           </Link>
         </li>
         <li>
-          <Link href="/dashboard/products" className="flex items-center gap-3 text-gray-700 hover:text-orange-600 font-medium transition">
+          <Link
+            href="/dashboard/users"
+            className="flex items-center gap-3 text-gray-700 hover:text-orange-600 font-medium transition"
+          >
             <FaBoxOpen />
-            Manage Products
+            Add Product
           </Link>
         </li>
         <li>
-          <Link href="/dashboard/users" className="flex items-center gap-3 text-gray-700 hover:text-orange-600 font-medium transition">
+          <Link
+            href="/dashboard/products"
+            className="flex items-center gap-3 text-gray-700 hover:text-orange-600 font-medium transition"
+          >
             <FaUsers />
-            Manage Users
+            Manage Products
           </Link>
         </li>
       </ul>

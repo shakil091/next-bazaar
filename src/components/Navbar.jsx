@@ -10,8 +10,6 @@ export default function Navbar() {
   const { data: session } = useSession();
   const pathname = usePathname();
 
-  console.log(process.env.MONGODB_URI);
-
   if (pathname.startsWith("/dashboard")) return null;
 
   return (
