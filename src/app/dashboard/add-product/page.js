@@ -1,13 +1,14 @@
 "use client";
 
-import { useState, useRef } from "react"; // <-- useRef ইম্পোর্ট করুন
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { FiUploadCloud, FiPlus, FiTrash2 } from "react-icons/fi";
+import Image from "next/image";
 
 export default function AddProductPage() {
   const router = useRouter();
-  const formRef = useRef(null); // <-- ফর্মের জন্য ref তৈরি করুন
+  const formRef = useRef(null);
   const [isLoading, setIsLoading] = useState(false);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
@@ -58,7 +59,7 @@ export default function AddProductPage() {
     setSpecifications(values);
   };
 
-  // ### Form Submit Handler ###
+  //  Form Submit Handler 
   async function handleSubmit(event) {
     event.preventDefault();
     if (!imageFile) {
@@ -89,9 +90,8 @@ export default function AddProductPage() {
       return;
     }
 
-    // ############ এই অংশটি useRef ব্যবহার করে ঠিক করা হয়েছে ############
     // Step 2: Prepare product data using FormData and the form ref
-    const formData = new FormData(formRef.current); // <-- event.currentTarget এর পরিবর্তে formRef.current ব্যবহার করুন
+    const formData = new FormData(formRef.current);করুন
     const specObject = specifications.reduce((obj, item) => {
       if (item.key) obj[item.key] = item.value;
       return obj;
@@ -112,7 +112,6 @@ export default function AddProductPage() {
       ratings: { average: 0, count: 0 },
       reviews: [],
     };
-    // ###############################################################
 
     // Step 3: Submit product data to your API
     const productSaveToast = toast.loading("Saving product...");
@@ -124,7 +123,7 @@ export default function AddProductPage() {
       });
       if (response.ok) {
         toast.success("Product added successfully!", { id: productSaveToast });
-        router.push("/dashboard/products");
+        router.push("/manage-products");
         router.refresh();
       } else {
         const errorData = await response.json();
@@ -150,14 +149,12 @@ export default function AddProductPage() {
         </p>
       </div>
 
-      {/* এখানে ref={formRef} যোগ করা হয়েছে */}
       <form
         ref={formRef}
         onSubmit={handleSubmit}
         className="space-y-8 bg-white p-8 rounded-xl shadow-lg"
       >
-        {/* ... আপনার বাকি সব ইনপুট ফিল্ড এবং সেকশন এখানে থাকবে ... */}
-        {/* ### General Information Section ### */}
+        {/*  General Information Section  */}
         <div className="p-6 border rounded-lg">
           <h3 className="text-xl font-semibold mb-6">General Information</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -224,7 +221,7 @@ export default function AddProductPage() {
           </div>
         </div>
 
-        {/* ### Pricing & Stock Section ### */}
+        {/*  Pricing & Stock Section  */}
         <div className="p-6 border rounded-lg">
           <h3 className="text-xl font-semibold mb-6">Pricing & Stock</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -262,44 +259,52 @@ export default function AddProductPage() {
           </div>
         </div>
 
-        {/* ### Image Upload Section ### */}
-        <div className="p-6 border rounded-lg">
-          <h3 className="text-xl font-semibold mb-6">Product Image</h3>
-          <div
-            onDragEnter={handleDrag}
-            onDragLeave={handleDrag}
-            onDragOver={handleDrag}
-            onDrop={handleDrop}
-            className={`relative p-8 border-2 border-dashed rounded-lg text-center cursor-pointer ${
-              dragActive ? "border-orange-500 bg-orange-50" : "border-gray-300"
-            }`}
-          >
-            <input
-              type="file"
-              id="image-upload"
-              accept="image/*"
-              onChange={handleImageChange}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            />
-            {imagePreview ? (
-              <img
-                src={imagePreview}
-                alt="Preview"
-                className="mx-auto max-h-48 rounded-lg"
+        {/* /*  Image Upload Section  */}
+          <div className="p-6 border rounded-lg">
+            <h3 className="text-xl font-semibold mb-6">Product Image</h3>
+            <div
+              onDragEnter={handleDrag}
+              onDragLeave={handleDrag}
+              onDragOver={handleDrag}
+              onDrop={handleDrop}
+              className={`relative p-8 border-2 border-dashed rounded-lg text-center cursor-pointer ${
+                dragActive ? "border-orange-500 bg-orange-50" : "border-gray-300"
+              }`}
+            >
+              <input
+                type="file"
+                id="image-upload"
+                accept="image/*"
+                onChange={handleImageChange}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
-            ) : (
-              <div className="flex flex-col items-center justify-center text-gray-500">
-                <FiUploadCloud size={48} className="mb-4" />
-                <p className="font-semibold">
-                  Drag & drop files here, or click to select files
-                </p>
-                <span className="text-sm">PNG, JPG, WEBP recommended</span>
-              </div>
-            )}
+              {imagePreview ? (
+                // Use next/image for optimized image rendering
+                <div className="flex justify-center">
+            <Image
+              src={imagePreview}
+              alt="Preview"
+              width={300}
+              height={192}
+              className="mx-auto max-h-48 rounded-lg object-contain"
+              style={{ maxHeight: "12rem", width: "auto" }}
+              unoptimized
+              priority
+            />
+                </div>
+              ) : (
+                <div className="flex flex-col items-center justify-center text-gray-500">
+            <FiUploadCloud size={48} className="mb-4" />
+            <p className="font-semibold">
+              Drag & drop files here, or click to select files
+            </p>
+            <span className="text-sm">PNG, JPG, WEBP recommended</span>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
 
-        {/* ### Descriptions Section ### */}
+          {/*  Descriptions Section  */}
         <div className="p-6 border rounded-lg">
           <h3 className="text-xl font-semibold mb-6">Descriptions</h3>
           <div className="space-y-6">
@@ -336,7 +341,7 @@ export default function AddProductPage() {
           </div>
         </div>
 
-        {/* ### Specifications & Warranty Section ### */}
+        {/*  Specifications & Warranty Section  */}
         <div className="p-6 border rounded-lg">
           <h3 className="text-xl font-semibold mb-6">
             Specifications & Warranty
@@ -392,7 +397,7 @@ export default function AddProductPage() {
           </div>
         </div>
 
-        {/* ### Submit Button ### */}
+        {/*  Submit Button  */}
         <div className="pt-4 flex justify-end">
           <button
             type="submit"
