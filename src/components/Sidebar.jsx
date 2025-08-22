@@ -30,7 +30,7 @@ export default function Sidebar() {
         </li>
         <li>
           <Link
-            href="/dashboard/products"
+            href="/dashboard/manage-products"
             className="flex items-center gap-3 text-gray-700 hover:text-orange-600 font-medium transition"
           >
             <FaUsers />
