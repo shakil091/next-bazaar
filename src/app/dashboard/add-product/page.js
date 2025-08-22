@@ -1,7 +1,7 @@
 import React from 'react'
 
-export default function AddProductPage() {
+export default function dashboardPage() {
   return (
-    <div>AddProductPage</div>
+    <div>add product Page</div>
   )
 }
