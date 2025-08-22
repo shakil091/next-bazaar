@@ -155,7 +155,7 @@ export default function AddProductPage() {
         className="space-y-8 bg-white p-8 rounded-xl shadow-lg"
       >
         {/*  General Information Section  */}
-        <div className="p-6 border rounded-lg">
+        <div className="p-6 border border-gray-300 rounded-lg">
           <h3 className="text-xl font-semibold mb-6">General Information</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
@@ -222,7 +222,7 @@ export default function AddProductPage() {
         </div>
 
         {/*  Pricing & Stock Section  */}
-        <div className="p-6 border rounded-lg">
+        <div className="p-6 border border-gray-300 rounded-lg">
           <h3 className="text-xl font-semibold mb-6">Pricing & Stock</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
@@ -260,7 +260,7 @@ export default function AddProductPage() {
         </div>
 
         {/* /*  Image Upload Section  */}
-          <div className="p-6 border rounded-lg">
+          <div className="p-6 border border-gray-300 rounded-lg">
             <h3 className="text-xl font-semibold mb-6">Product Image</h3>
             <div
               onDragEnter={handleDrag}
@@ -305,7 +305,7 @@ export default function AddProductPage() {
           </div>
 
           {/*  Descriptions Section  */}
-        <div className="p-6 border rounded-lg">
+        <div className="p-6 border border-gray-300 rounded-lg">
           <h3 className="text-xl font-semibold mb-6">Descriptions</h3>
           <div className="space-y-6">
             <div>
@@ -342,7 +342,7 @@ export default function AddProductPage() {
         </div>
 
         {/*  Specifications & Warranty Section  */}
-        <div className="p-6 border rounded-lg">
+        <div className="p-6 border border-gray-300 rounded-lg">
           <h3 className="text-xl font-semibold mb-6">
             Specifications & Warranty
           </h3>

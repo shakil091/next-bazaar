@@ -3,7 +3,7 @@ import { FaTachometerAlt, FaBoxOpen, FaUsers, FaSignOutAlt } from "react-icons/f
 
 export default function Sidebar() {
   return (
-    <nav className="h-full flex flex-col bg-white p-6">
+    <nav className="h-screen sticky top-0 flex flex-col bg-white p-6">
       <div className="mb-8">
         <Link href="/" className="text-2xl font-bold text-orange-600">
           NextBazaar
