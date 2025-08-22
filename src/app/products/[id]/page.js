@@ -47,7 +47,7 @@ export default async function ProductDetailsPage({ params }) {
       <div className="text-center py-20">
         <h1 className="text-3xl font-bold mb-4">Product Not Found</h1>
         <p className="text-gray-600 mb-8">
-          Sorry, we couldn't find the product you're looking for.
+          Sorry, we could not find the product you are looking for.
         </p>
         <Link
           href="/products"
@@ -59,7 +59,6 @@ export default async function ProductDetailsPage({ params }) {
     );
   }
 
-  // Multiple images support (if available)
   const images = product.images?.length
     ? product.images
     : [product.imageUrl || "https://via.placeholder.com/600"];
@@ -68,7 +67,7 @@ export default async function ProductDetailsPage({ params }) {
     <div className="min-h-screen py-12">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
-          {/* Product Image Gallery */}
+
           <div className="w-full">
             <div className="rounded-lg overflow-hidden shadow bg-white">
               <Image
@@ -80,7 +79,6 @@ export default async function ProductDetailsPage({ params }) {
                 priority
               />
             </div>
-            {/* Thumbnail images */}
             {images.length > 1 && (
               <div className="flex gap-3 mt-4">
                 {images.map((img, idx) => (
@@ -101,7 +99,6 @@ export default async function ProductDetailsPage({ params }) {
             )}
           </div>
 
-          {/* Product Details */}
           <div>
             <span className="inline-block bg-orange-100 text-orange-600 font-bold px-3 py-1 rounded-full mb-2 text-xs tracking-widest uppercase shadow-sm">
               {product.brand}
@@ -149,7 +146,6 @@ export default async function ProductDetailsPage({ params }) {
           </div>
         </div>
 
-        {/* Full Details Section */}
         <div className="mt-16 border-t border-gray-200 pt-10">
           <h2 className="text-2xl font-bold mb-4 text-gray-800">
             Product Details
@@ -157,7 +153,6 @@ export default async function ProductDetailsPage({ params }) {
           <p className="text-gray-700 leading-relaxed whitespace-pre-line text-lg">
             {product.details}
           </p>
-          {/* Specifications */}
           {product.specifications && (
             <div className="mt-10 border-t border-gray-200 pt-6">
               <h3 className="text-xl font-bold mb-4 text-gray-800">

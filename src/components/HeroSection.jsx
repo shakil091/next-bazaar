@@ -12,7 +12,7 @@ const HeroSection = () => {
 
   return (
     <section className="bg-orange-50 w-full rounded-lg">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between py-16 px-4">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between py-16 px-4">
         {/* Left Side: Text Content */}
         <div className="flex-1 text-center md:text-left mb-10 md:mb-0">
           <h1 className="text-4xl lg:text-5xl font-extrabold text-gray-800 mb-6 leading-tight">
