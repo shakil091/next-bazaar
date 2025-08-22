@@ -19,7 +19,7 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           <div className="flex flex-col min-h-screen">
             <Navbar />
-            <main className="flex-grow max-w-7xl mx-auto p-4">{children}</main>
+            <main className="flex-grow max-w-7xl mx-auto">{children}</main>
             <Footer />
           </div>
           <Toaster position="bottom-right" />

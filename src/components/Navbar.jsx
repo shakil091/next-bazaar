@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
+import { usePathname } from "next/navigation";
 
 import { FiHeart, FiShoppingCart } from "react-icons/fi";
 
 export default function Navbar() {
-    const { data: session } = useSession();
-    
-    console.log(process.env.MONGODB_URI); 
+  const { data: session } = useSession();
+  const pathname = usePathname();
+
+  console.log(process.env.MONGODB_URI);
+
+  if (pathname.startsWith("/dashboard")) return null;
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
