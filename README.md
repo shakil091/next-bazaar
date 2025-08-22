@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# NextBazaar
 
-## Getting Started
+NextBazaar is a modern, full-stack e-commerce web application built with Next.js 15, MongoDB, and Tailwind CSS.  
+It is production-ready, fully responsive, and features both user and admin dashboards.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+- **Landing Page:**  
+  Hero section, Product Highlights, Navbar, Footer
+- **Authentication:**  
+  Email/password & Google OAuth (NextAuth.js)
+- **Products:**  
+  Browse all products, product details, search
+- **Dashboard:**  
+  - Responsive sidebar (slide-in animation on mobile)
+  - Product & User management (CRUD)
+  - Protected routes (only authenticated users)
+- **Add Product:**  
+  Add new products from the admin panel
+- **About Page:**  
+  Information about the company/site
+- **API:**  
+  RESTful API endpoints (products, register, auth)
+- **MongoDB:**  
+  Cloud database integration
+- **Responsive Design:**  
+  Mobile-first UI with Tailwind CSS
+
+---
+
+## 🚀 Demo
+
+Live: [https://next-bazaar-0.vercel.app/](https://next-bazaar-0.vercel.app/)
+
+---
+
+## 🛠️ Technology Stack
+
+- [Next.js 15 (App Router)](https://nextjs.org/)
+- [MongoDB Atlas](https://www.mongodb.com/)
+- [NextAuth.js](https://next-auth.js.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [React Icons](https://react-icons.github.io/react-icons/)
+- [Vercel](https://vercel.com/) (Deployment)
+
+---
+
+## ⚡️ Getting Started
+
+### Local Development
+
+1. **Clone the repository:**
+    ```bash
+    git clone https://github.com/shakilsarkar12/next-bazaar.git
+    cd next-bazaar
+    ```
+
+2. **Install dependencies:**
+    ```bash
+    npm install
+    ```
+
+3. **Configure `.env.local`:**
+    ```
+    NEXTAUTH_SECRET=your_secret
+    NEXTAUTH_URL=http://localhost:3000
+    GOOGLE_CLIENT_ID=your_google_client_id
+    GOOGLE_CLIENT_SECRET=your_google_client_secret
+    MONGODB_URI=your_mongodb_uri
+    NEXT_PUBLIC_IMGBB_API_KEY=your_imgbb_api_key
+    DB_NAME=nextBazaarDB
+    ```
+
+4. **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 📁 Folder Structure
+
+```
+src/
+  app/                # Next.js app routes (pages, API, dashboard)
+  components/         # Reusable React components
+  lib/                # Database connection, utilities
+  next-auth/          # NextAuth custom config
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🖥️ Dashboard Responsiveness
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- On mobile, the Navbar shows a menu icon; clicking it slides the Sidebar in/out smoothly.
+- On desktop, the Sidebar is always visible.
+- Dashboard route: `/dashboard`
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 📝 Contribution
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Pull requests and issues are welcome!
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 📄 License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+MIT
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+**Developer:**  
+Md Shakil Sarkar
+[GitHub](https://github.com/shakilsarkar12)  
