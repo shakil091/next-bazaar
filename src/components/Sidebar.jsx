@@ -21,7 +21,7 @@ export default function Sidebar() {
         </li>
         <li>
           <Link
-            href="/dashboard/users"
+            href="/dashboard/add-product"
             className="flex items-center gap-3 text-gray-700 hover:text-orange-600 font-medium transition"
           >
             <FaBoxOpen />
