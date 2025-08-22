@@ -12,19 +12,15 @@ import {
   FiGrid,
   FiLogOut,
 } from "react-icons/fi";
+import Image from "next/image";
+import logo from "../app/favicon.ico";
 
 export default function Navbar() {
   const { data: session } = useSession();
   const pathname = usePathname();
-
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
-
   const profileMenuRef = useRef(null);
-
-  if (pathname.startsWith("/dashboard")) {
-    return null;
-  }
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -36,14 +32,14 @@ export default function Navbar() {
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [profileMenuRef]);
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-  };
+  if (pathname.startsWith("/dashboard")) {
+    return null;
+  }
+
+  const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   const navLinks = [
     { href: "/", label: "Home" },
@@ -53,13 +49,12 @@ export default function Navbar() {
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
-      <nav className="max-w-7xl mx-auto py-4 flex justify-between items-center">
+      <nav className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
         {/* Logo */}
-        <div className="flex-shrink-0">
-          <Link href="/" className="text-2xl font-bold text-orange-600">
-            NEXT-BAZAAR
-          </Link>
-        </div>
+        <Link href="/" className=" flex items-center gap-0.5 text-2xl font-bold text-orange-600">
+          <Image
+          src={logo} /> EXT-BAZAAR
+        </Link>
 
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex gap-x-8 text-gray-600 font-medium">
@@ -83,11 +78,10 @@ export default function Navbar() {
             <FiShoppingCart size={24} />
           </button>
 
-          {/* User Session / Login Button */}
           {session ? (
             <div className="relative ml-2" ref={profileMenuRef}>
               <button
-                onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
+                onClick={() => setIsProfileMenuOpen((p) => !p)}
                 className="flex items-center gap-2 cursor-pointer"
               >
                 <span className="font-medium text-gray-700 hidden sm:block">
@@ -130,7 +124,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             className="md:hidden ml-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            onClick={() => setIsMobileMenuOpen((p) => !p)}
           >
             {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
           </button>
@@ -139,11 +133,9 @@ export default function Navbar() {
 
       {/* Mobile Menu with Slide Animation */}
       <div
-        className={`
-        md:hidden bg-white absolute w-full shadow-md z-40 overflow-hidden
-        transition-all duration-300 ease-in-out
-        ${isMobileMenuOpen ? "max-h-96 border-t border-gray-300" : "max-h-0"}
-      `}
+        className={`md:hidden bg-white absolute w-full shadow-md z-40 overflow-hidden transition-all duration-300 ease-in-out ${
+          isMobileMenuOpen ? "max-h-96 border-t" : "max-h-0"
+        }`}
       >
         <div className="py-4 px-4 flex flex-col space-y-3">
           {navLinks.map((link) => (
